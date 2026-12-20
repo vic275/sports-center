@@ -1,10 +1,10 @@
-# Sports Center
+SPORTS CENTER
 
 Aplicación web para gestionar equipos deportivos amateur: equipos, jugadores, partidos, entrenamientos y resultados.
 
 Proyecto Intermodular de 2º CFGS DAW (IES Torrevigía).
 
-## Tecnologías
+tecnologias:
 
 - PHP 8 con PDO (patrón MVC)
 - MySQL
@@ -13,6 +13,6 @@ Proyecto Intermodular de 2º CFGS DAW (IES Torrevigía).
 - tambien hare uso de elementos de despliegue de aplicaciones web para su uso
 
 
-## Autor
+hecho por
 
 Víctor Eugenio García Hernánde
