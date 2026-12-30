@@ -80,3 +80,36 @@ CREATE TABLE resultado (
   CONSTRAINT fk_resultado_partido FOREIGN KEY (id_partido)
     REFERENCES partido (id_partido) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB;
+
+
+
+INSERT INTO usuario (nombre, email, password_hash, rol) VALUES
+('Administrador', 'admin@sportscenter.local', '$2y$10$1HQ4ZEO9qv0kiE85IXt7gOej3i73UK2fDvj0Vwy99HdrBlWNvCK4y', 'admin'),
+('Carlos Ruiz',   'carlos@sportscenter.local', '$2y$10$H1qrZAGij0csIefdMXftx.jBFuQQcpGZg8LUmHuepmXTEU1hJ31qe', 'jugador'),
+('Lucía Martín',  'lucia@sportscenter.local',  '$2y$10$H1qrZAGij0csIefdMXftx.jBFuQQcpGZg8LUmHuepmXTEU1hJ31qe', 'jugador');
+
+INSERT INTO equipo (nombre, deporte, categoria, activo) VALUES
+('Torrevigía FC',  'Fútbol',     'Juvenil', 1),
+('Tigres Sala',    'Fútbol sala','Senior',  1);
+
+INSERT INTO jugador (id_equipo, id_usuario, nombre, dorsal, posicion, contacto) VALUES
+(1, 2,    'Carlos Ruiz',   9,  'Delantero', 'carlos@sportscenter.local'),
+(1, 3,    'Lucía Martín',  7,  'Centrocampista', 'lucia@sportscenter.local'),
+(1, NULL, 'Pablo Gómez',   1,  'Portero', '600111222'),
+(1, NULL, 'Marta Díaz',    4,  'Defensa', '600333444'),
+(2, NULL, 'Iván Soler',    10, 'Pívot', '600555666');
+
+INSERT INTO partido (id_equipo, fecha_hora, lugar, rival, es_local, estado) VALUES
+(1, '2027-01-10 11:00:00', 'Campo municipal', 'CD Vega',     1, 'jugado'),
+(1, '2027-01-24 12:30:00', 'Campo del rival', 'UD Norte',    0, 'jugado'),
+(1, '2027-02-07 11:00:00', 'Campo municipal', 'Atlético Sur',1, 'pendiente'),
+(2, '2027-02-13 19:00:00', 'Pabellón',        'Sala Centro', 1, 'pendiente');
+
+INSERT INTO resultado (id_partido, puntos_equipo, puntos_rival) VALUES
+(1, 3, 1),
+(2, 0, 2);
+
+INSERT INTO entrenamiento (id_equipo, fecha_hora, lugar, observaciones) VALUES
+(1, '2027-01-12 18:00:00', 'Campo municipal', 'Trabajo físico y balón parado'),
+(1, '2027-01-14 18:00:00', 'Campo municipal', NULL),
+(2, '2027-01-13 20:00:00', 'Pabellón',        'Táctica de ataque');
